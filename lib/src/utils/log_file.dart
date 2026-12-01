@@ -1,5 +1,6 @@
 import '../../utils.dart';
-import '_log_file_io.dart' if (dart.library.js_interop) '_log_file_web.dart'
+import '_log_file_io.dart'
+    if (dart.library.js_interop) '_log_file_web.dart'
     as lf;
 
 abstract class LogFile {

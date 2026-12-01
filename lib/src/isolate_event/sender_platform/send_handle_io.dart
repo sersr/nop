@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'send_handle.dart';
+
 import 'package:equatable/equatable.dart';
 
 class SendIoHandle extends Equatable implements SendHandle {
@@ -30,9 +31,17 @@ class ReceiveHandleImpl extends Stream implements ReceiveHandle {
   }
 
   @override
-  StreamSubscription listen(void Function(dynamic event)? onData,
-      {Function? onError, void Function()? onDone, bool? cancelOnError}) {
-    return _rcPort.listen(onData,
-        onError: onError, onDone: onDone, cancelOnError: cancelOnError);
+  StreamSubscription listen(
+    void Function(dynamic event)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) {
+    return _rcPort.listen(
+      onData,
+      onError: onError,
+      onDone: onDone,
+      cancelOnError: cancelOnError,
+    );
   }
 }

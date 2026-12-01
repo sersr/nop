@@ -23,8 +23,8 @@ abstract class TaskQueue with TaskQueueMixin {
 
 class TaskQueueImpl extends TaskQueue {
   TaskQueueImpl({int channels = 1})
-      : _eventQueue = EventQueue(channels: channels),
-        super._();
+    : _eventQueue = EventQueue(channels: channels),
+      super._();
   final EventQueue _eventQueue;
   @override
   S runTask<S>(S Function(EventQueue) callback) {
@@ -63,6 +63,7 @@ class TaskQueueGlobal extends TaskQueue with Equatable {
 
 bool get tqIgnore => EventQueue.currentTask?.ignore ?? false;
 bool get tqCanDiscard => EventQueue.currentTask?.canDiscard ?? false;
+
 mixin TaskQueueMixin {
   @protected
   S runTask<S>(S Function(EventQueue) callback);

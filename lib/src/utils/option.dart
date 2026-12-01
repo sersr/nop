@@ -24,8 +24,6 @@ class Some<V> extends Option<V> {
       ifSome(v);
 }
 
-
-
 /// 将其他任何类型转化为[Option]类型
 extension OptionFutureExt<T> on FutureOr<T?> {
   FutureOr<Option<T>> optionFut() {

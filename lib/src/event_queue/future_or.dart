@@ -4,8 +4,10 @@ typedef Callback<S, T> = S Function(T);
 typedef CombineCallback<S, T> = S Function(S, T);
 
 extension FutureOrNull<T> on FutureOr<T>? {
-  FutureOr<S> andThen<S>(FutureOr<S> Function(T? value) action,
-      {Function? onError}) {
+  FutureOr<S> andThen<S>(
+    FutureOr<S> Function(T? value) action, {
+    Function? onError,
+  }) {
     final that = this;
 
     if (that == null) {
@@ -17,8 +19,10 @@ extension FutureOrNull<T> on FutureOr<T>? {
 }
 
 extension FutureOrFuture<T> on FutureOr<T> {
-  FutureOr<S> _innerThen<S>(FutureOr<S> Function(T value) map,
-      {Function? onError}) {
+  FutureOr<S> _innerThen<S>(
+    FutureOr<S> Function(T value) map, {
+    Function? onError,
+  }) {
     final that = this;
     if (that is Future<T>) {
       return that.then(map, onError: onError);
@@ -26,13 +30,17 @@ extension FutureOrFuture<T> on FutureOr<T> {
     return map(that);
   }
 
-  FutureOr<R> then<R>(FutureOr<R> Function(T value) onValue,
-      {Function? onError}) {
+  FutureOr<R> then<R>(
+    FutureOr<R> Function(T value) onValue, {
+    Function? onError,
+  }) {
     return _innerThen(onValue, onError: onError);
   }
 
-  FutureOr<T> catchError(Function onError,
-      {bool Function(Object error)? test}) {
+  FutureOr<T> catchError(
+    Function onError, {
+    bool Function(Object error)? test,
+  }) {
     final that = this;
     if (that is Future<T>) {
       return that.catchError(onError, test: test);

@@ -6,15 +6,24 @@ import 'package:characters/characters.dart';
 
 import 's_io.dart' if (dart.library.js_util) 's_web.dart';
 
-const bool releaseMode =
-    bool.fromEnvironment('dart.vm.product', defaultValue: false);
+const bool releaseMode = bool.fromEnvironment(
+  'dart.vm.product',
+  defaultValue: false,
+);
 const kDartIsWeb = identical(0, 0.0);
-const bool profileMode =
-    bool.fromEnvironment('dart.vm.profile', defaultValue: false);
+const bool profileMode = bool.fromEnvironment(
+  'dart.vm.profile',
+  defaultValue: false,
+);
 const bool debugMode = !releaseMode && !profileMode;
 
-typedef LogFn = void Function(Object? message, LogLevel minLevel,
-    LogLevel level, LogColor color, String path);
+typedef LogFn = void Function(
+  Object? message,
+  LogLevel minLevel,
+  LogLevel level,
+  LogColor color,
+  String path,
+);
 
 final class LogLevel {
   final int level;
@@ -69,8 +78,7 @@ enum LogColor {
       LogColor.blue ||
       LogColor.magenta ||
       LogColor.cyan ||
-      LogColor.grey =>
-        '[$name]',
+      LogColor.grey => '[$name]',
     };
   }
 
@@ -230,12 +238,7 @@ final class Logger {
     );
   }
 
-  bool i(
-    Object? info, {
-    int position = 0,
-    Zone? zone,
-    LogBgColor? bgColor,
-  }) {
+  bool i(Object? info, {int position = 0, Zone? zone, LogBgColor? bgColor}) {
     return _log(
       LogColor.info,
       info,
@@ -246,12 +249,7 @@ final class Logger {
     );
   }
 
-  bool w(
-    Object? warn, {
-    int position = 0,
-    Zone? zone,
-    LogBgColor? bgColor,
-  }) {
+  bool w(Object? warn, {int position = 0, Zone? zone, LogBgColor? bgColor}) {
     return _log(
       LogColor.warn,
       warn,
@@ -262,12 +260,7 @@ final class Logger {
     );
   }
 
-  bool e(
-    Object? error, {
-    int position = 0,
-    Zone? zone,
-    LogBgColor? bgColor,
-  }) {
+  bool e(Object? error, {int position = 0, Zone? zone, LogBgColor? bgColor}) {
     return _log(
       LogColor.error,
       error,
@@ -319,8 +312,9 @@ final class Logger {
       label = '[$l] ';
     }
     var path = '',
-        //  name = '',
-        fullFnName = '';
+            //  name = '',
+            fullFnName =
+            '';
 
     if (kDartIsWeb) {
       position += 1;
@@ -425,7 +419,8 @@ final class Logger {
 
     if (showTag) {
       final time = DateTime.now();
-      final timeLabel = '${time.year}.${time.month.toString().padLeft(2, '0')}'
+      final timeLabel =
+          '${time.year}.${time.month.toString().padLeft(2, '0')}'
           '.${time.day.toString().padLeft(2, '0')} '
           '${time.hour.toString().padLeft(2, '0')}:'
           '${time.minute.toString().padLeft(2, '0')}:'

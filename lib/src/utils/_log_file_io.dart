@@ -66,7 +66,8 @@ final class LogFile implements l.LogFile {
       <= 18 => 3,
       _ => 4,
     };
-    final date = '${time.year}.${time.month.toString().padLeft(2, '0')}'
+    final date =
+        '${time.year}.${time.month.toString().padLeft(2, '0')}'
         '.${time.day.toString().padLeft(2, '0')}';
 
     final file = File(join(dir, '$fileName-log-$date.p$part.log'));

@@ -22,8 +22,10 @@ void main() async {
       final stream3 = lcontroller.stream;
       expect(lcontroller.hasListener, false);
 
-      final listen3 = stream3.listen((event) => print('sss'),
-          onDone: () => print('stream3 done'));
+      final listen3 = stream3.listen(
+        (event) => print('sss'),
+        onDone: () => print('stream3 done'),
+      );
       expect(lcontroller.hasListener, true);
       expect(lcontroller.listenUnits.length, 1);
       listen3.pause();
@@ -38,8 +40,10 @@ void main() async {
       expect(lcontroller.listenUnits.length, 0);
 
       lcontroller.add('new value');
-      stream.listen((event) => print('listen 1 $event'),
-          onDone: () => print('done'));
+      stream.listen(
+        (event) => print('listen 1 $event'),
+        onDone: () => print('done'),
+      );
       // 主控制器已关闭，只会接受一次数据然后立即关闭流
       // `add`会更新缓存中的数据
       expect(lcontroller.listenUnits.length, 0);
@@ -57,11 +61,14 @@ void main() async {
     s.add('aaa');
     await runZone(() async {
       final ss = StreamController(onCancel: () => print('ons..'));
-      ss.stream.listen((event) {
-        print('evn');
-      }, onDone: () {
-        print('done');
-      });
+      ss.stream.listen(
+        (event) {
+          print('evn');
+        },
+        onDone: () {
+          print('done');
+        },
+      );
       // 没有订阅者，不会完成
       await ss.close();
       print('done...');
@@ -70,16 +77,20 @@ void main() async {
 
   test('stream', () async {
     late StreamController controller;
-    controller = StreamController(onListen: () {
-      print('listen');
-    }, onPause: () {
-      print('pause');
-    }, onCancel: () {
-      print('cancel...');
-      controller.close().then((v) {
-        print('....');
-      });
-    });
+    controller = StreamController(
+      onListen: () {
+        print('listen');
+      },
+      onPause: () {
+        print('pause');
+      },
+      onCancel: () {
+        print('cancel...');
+        controller.close().then((v) {
+          print('....');
+        });
+      },
+    );
     final sub = controller.stream.listen((event) {
       print('event: $event');
     });
@@ -101,11 +112,14 @@ void main() async {
     controller.add('hello');
     controller.cancel();
     // 自动关闭`stream`
-    controller.stream.listen((event) {
-      print('event: $event');
-    }, onDone: () {
-      print('done...');
-    });
+    controller.stream.listen(
+      (event) {
+        print('event: $event');
+      },
+      onDone: () {
+        print('done...');
+      },
+    );
     print('..main');
   });
   test('queue', () async {
@@ -120,8 +134,10 @@ void main() async {
       final stream3 = lcontroller.streamAsync;
       expect(lcontroller.hasListener, false);
 
-      final listen3 = stream3.listen((event) => print('sss'),
-          onDone: () => print('stream3 done'));
+      final listen3 = stream3.listen(
+        (event) => print('sss'),
+        onDone: () => print('stream3 done'),
+      );
       expect(lcontroller.hasListener, true);
       expect(lcontroller.activeUnits.length, 1);
       listen3.pause();
@@ -137,8 +153,10 @@ void main() async {
       expect(lcontroller.activeUnits.length, 0);
 
       lcontroller.add('new value');
-      stream.listen((event) => print('listen 1 $event'),
-          onDone: () => print('done'));
+      stream.listen(
+        (event) => print('listen 1 $event'),
+        onDone: () => print('done'),
+      );
       // 主控制器已关闭，只会接受一次数据然后立即关闭流
       // `add`会更新缓存中的数据
       expect(lcontroller.activeUnits.length, 0);

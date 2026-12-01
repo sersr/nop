@@ -3,8 +3,12 @@
 import 'dart:async';
 
 Future<void> runZone(FutureOr<void> Function() callback) async {
-  return runZoned(callback,
-      zoneSpecification: ZoneSpecification(print: (zone, parent, self, line) {
-    return Zone.root.print(line);
-  }));
+  return runZoned(
+    callback,
+    zoneSpecification: ZoneSpecification(
+      print: (zone, parent, self, line) {
+        return Zone.root.print(line);
+      },
+    ),
+  );
 }

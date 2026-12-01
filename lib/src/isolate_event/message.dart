@@ -1,8 +1,11 @@
 import 'sender_platform/sender.dart';
 export 'sender_platform/sender.dart';
 
-typedef KeyControllerCallback =
-    void Function(dynamic identityKey, KeyType keyType, Type? protocol);
+typedef KeyControllerCallback = void Function(
+  dynamic identityKey,
+  KeyType keyType,
+  Type? protocol,
+);
 
 enum KeyType { pause, resume, cancel, closeServer, connectToProtocol }
 

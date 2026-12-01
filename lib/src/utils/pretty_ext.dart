@@ -13,8 +13,12 @@ abstract interface class LogPretty {
 }
 
 extension LogMapPrettyExt on Map {
-  String logPretty(
-      {StringBuffer? buffer, int space = 2, int level = 0, bool isTop = true}) {
+  String logPretty({
+    StringBuffer? buffer,
+    int space = 2,
+    int level = 0,
+    bool isTop = true,
+  }) {
     buffer ??= StringBuffer();
     if (isTop) {
       buffer.write('${' ' * space * level}{');
@@ -45,7 +49,12 @@ extension LogMapPrettyExt on Map {
   }
 }
 
-void logPrettyDefault(StringBuffer buffer, dynamic value, int space, int level) {
+void logPrettyDefault(
+  StringBuffer buffer,
+  dynamic value,
+  int space,
+  int level,
+) {
   switch (value) {
     case Map value when value.isNotEmpty:
       value.logPretty(buffer: buffer, space: space, level: level, isTop: false);
@@ -60,8 +69,12 @@ void logPrettyDefault(StringBuffer buffer, dynamic value, int space, int level) 
 }
 
 extension LogListPrettyExt on Iterable {
-  String logPretty(
-      {StringBuffer? buffer, int space = 2, int level = 0, bool isTop = true}) {
+  String logPretty({
+    StringBuffer? buffer,
+    int space = 2,
+    int level = 0,
+    bool isTop = true,
+  }) {
     buffer ??= StringBuffer();
     if (isTop) {
       buffer.write('${' ' * space * level}[');

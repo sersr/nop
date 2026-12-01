@@ -5,12 +5,11 @@ class NopServerEvent {
   const NopServerEvent();
 }
 
-
 /// example:
-/// 
+///
 /// FutureOr<
-/// 
-/// 
+///
+///
 /// see: [TransferType], [SenderAddDataMixin], [ListenerControllerStreamMixin]
 class NopServerMethod {
   const NopServerMethod({
