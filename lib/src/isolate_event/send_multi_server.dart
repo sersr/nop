@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:nop/nop.dart';
 
+import '../event_queue/future_or.dart';
+
 class IsolateManager {
   final _isloateRunners = <IsolateRunner>[];
 

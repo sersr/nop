@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart';
 import 'package:nop/nop.dart';
 
+import '../event_queue/future_or.dart';
+
 abstract mixin class Messager {
   Future<T> sendMessage<T>(
     dynamic type,

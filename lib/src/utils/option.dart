@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../../event_queue.dart';
+import '../event_queue/future_or.dart';
 
 abstract class Option<V> {
   const Option();

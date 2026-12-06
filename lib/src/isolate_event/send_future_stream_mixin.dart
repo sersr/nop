@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 
 import '../../event_queue.dart';
 import '../event_dispatch/event_dispatch.dart';
+import '../event_queue/future_or.dart';
 import 'message.dart';
 import 'sender_transfer_data.dart';
 
