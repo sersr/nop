@@ -4,7 +4,7 @@ import 'dart:math' as math;
 
 import 'package:characters/characters.dart';
 
-import 's_io.dart' if (dart.library.js_util) 's_web.dart';
+import 's_io.dart' if (dart.library.js_interop) 's_web.dart';
 
 const bool releaseMode = bool.fromEnvironment(
   'dart.vm.product',
