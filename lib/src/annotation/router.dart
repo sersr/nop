@@ -20,7 +20,8 @@ class RouterMain with RouterBase {
     this.private = true,
     this.redirectFn,
     this.errorBuilder,
-  }) : groupList = const [];
+    this.requiredGroupId = false,
+  });
 
   final String className;
   final String navClassName;
@@ -43,14 +44,12 @@ class RouterMain with RouterBase {
   @override
   final PageBuildFn? pageBuilder;
 
-  /// 不会从 parent Route 寻找
-  @override
-  final List<Type> groupList;
-
   ///```dart
   /// RouteQueueEntry Function(String location, Map params, Map extra, Object? groupId);
   /// ```
   final Function? errorBuilder;
+  @override
+  final bool requiredGroupId;
 }
 
 class RouterPage with RouterBase {
@@ -60,8 +59,8 @@ class RouterPage with RouterBase {
     required this.page,
     this.pages = const [],
     this.pageBuilder,
-    this.groupList = const [],
     this.redirectFn,
+    this.requiredGroupId = false,
   });
 
   @override
@@ -79,9 +78,8 @@ class RouterPage with RouterBase {
   @override
   final Function? redirectFn;
 
-  /// 不会从 parent Route 寻找
   @override
-  final List<Type> groupList;
+  final bool requiredGroupId;
 }
 
 /// {@template nop_annotations.annotation.PageBuildFn}
@@ -106,8 +104,7 @@ mixin RouterBase {
   /// ```
   Function? get redirectFn;
 
-  /// 不会从 parent Route 寻找
-  List<Type> get groupList;
+  bool get requiredGroupId;
 }
 
 /// 类型: Widget Function(BuildContext context,Widget child)
