@@ -61,6 +61,7 @@ class RouterPage with RouterBase {
     this.pageBuilder,
     this.redirectFn,
     this.requiredGroupId = false,
+    this.deferTransition = false,
   });
 
   @override
@@ -80,6 +81,11 @@ class RouterPage with RouterBase {
 
   @override
   final bool requiredGroupId;
+
+  /// See `NPage.deferTransition` in flutter_nop: waits for the page's first
+  /// frame and tasks registered with `RouteQueueEntry.holdTransition` before
+  /// starting the push transition.
+  final bool deferTransition;
 }
 
 /// {@template nop_annotations.annotation.PageBuildFn}
