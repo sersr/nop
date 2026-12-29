@@ -62,6 +62,7 @@ class RouterPage with RouterBase {
     this.redirectFn,
     this.requiredGroupId = false,
     this.deferTransition = false,
+    this.transitionTimeout,
   });
 
   @override
@@ -86,6 +87,10 @@ class RouterPage with RouterBase {
   /// frame and tasks registered with `RouteQueueEntry.holdTransition` before
   /// starting the push transition.
   final bool deferTransition;
+
+  /// See `NPage.transitionTimeout` in flutter_nop. When omitted, the generated
+  /// page keeps `NPage`'s default timeout.
+  final Duration? transitionTimeout;
 }
 
 /// {@template nop_annotations.annotation.PageBuildFn}
